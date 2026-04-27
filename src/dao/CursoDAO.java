@@ -73,4 +73,24 @@ public class CursoDAO {
         }
         return alumnos;
     }
+
+    // Obtener los cursos que tengan más de 1 alumno
+    public List<Curso> obtenerMas1Alumno() {
+        List<Curso> cursos = new ArrayList<>();
+        try (Connection conn = DriverManager.getConnection(url, user, password)) {
+            String query = "select c.* from cursos c join alumnos_cursos ac " +
+                    "on c.id = ac.id_curso group by c.id having count(ac.id_alumno) > 1";
+            PreparedStatement ps = conn.prepareStatement(query);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                int id = rs.getInt("c.id");
+                String nombre = rs.getString("c.nombre");
+                Curso c = new Curso(id, nombre);
+                cursos.add(c);
+            }
+        } catch (SQLException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+        return cursos;
+    }
 }

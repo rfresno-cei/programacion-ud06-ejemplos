@@ -76,4 +76,26 @@ public class AlumnoDAO {
         }
         return alumnos;
     }
+
+    // Obtener los alumnos sin cursos
+    public List<Alumno> obtenerAlumnosSinCurso() {
+        List<Alumno> alumnos = new ArrayList<>();
+        try (Connection conn = DriverManager.getConnection(url, user, password)) {
+            String query = "select a.* from alumnos a left join alumnos_cursos ac " +
+                    "on a.id = ac.id_alumno where ac.id_curso is null";
+            PreparedStatement ps = conn.prepareStatement(query);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                int id = rs.getInt("a.id");
+                String nombre = rs.getString("a.nombre");
+                int edad = rs.getInt("a.edad");
+                List<Curso> cursos = new ArrayList<>();
+                Alumno a = new Alumno(id, nombre, edad, cursos);
+                alumnos.add(a);
+            }
+        } catch (SQLException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+        return alumnos;
+    }
 }

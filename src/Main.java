@@ -9,6 +9,6 @@ public class Main {
     public static void main(String[] args) {
         CursoDAO cursoDAO = new CursoDAO();
         AlumnoDAO alumnoDAO = new AlumnoDAO();
-        System.out.println(cursoDAO.obtenerAlumnosDeCursoPorId(3));
+        System.out.println(alumnoDAO.obtenerAlumnosSinCurso());
     }
 }
